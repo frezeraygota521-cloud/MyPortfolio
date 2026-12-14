@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="85" height="85">
+  <title>CSS3 Logo</title>
+  <defs>
+    <clipPath id="css-left">
+      <rect x="0" y="0" width="64" height="128" />
+    </clipPath>
+    <clipPath id="css-right">
+      <rect x="64" y="0" width="64" height="128" />
+    </clipPath>
+  </defs>
+  <path fill="#1572B6" d="M19.037 113.876L9.032 1.661h109.936l-10.016 112.198-45.019 12.48z" />
+  <path fill="#33A9DC" d="M64 116.8l36.378-10.086 8.559-95.878H64z" />
+  <path
+    fill="#EBEBEB"
+    clip-path="url(#css-left)"
+    d="M29.49 24.599h69.02l-1.23 13.762L64 52.142h31.5l-3.3 42.258L64 102.2l-28.2-7.8-1.9-21.6h13.8l1 11L64 87.9l15.3-4.1 1.6-17.9H33.178l-1.228-13.758L64 38.361H30.719z"
+  />
+  <path
+    fill="#FFFFFF"
+    clip-path="url(#css-right)"
+    d="M29.49 24.599h69.02l-1.23 13.762L64 52.142h31.5l-3.3 42.258L64 102.2l-28.2-7.8-1.9-21.6h13.8l1 11L64 87.9l15.3-4.1 1.6-17.9H33.178l-1.228-13.758L64 38.361H30.719z"
+  />
+</svg>

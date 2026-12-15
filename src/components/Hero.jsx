@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import profilePhoto from "../assets/profil-photo.jpg";
 
 export default function Hero() {
@@ -14,12 +15,12 @@ export default function Hero() {
         </p>
 
         <div className="hero-buttons">
-          <a href="#projects" className="primary-btn">
+          <Link to="#projects" className="primary-btn">
             View My Projects
-          </a>
-          <a href="#contact" className="secondary-btn">
+          </Link>
+          <Link to="#contact" className="secondary-btn">
             Contact Me
-          </a>
+          </Link>
         </div>
       </div>
 

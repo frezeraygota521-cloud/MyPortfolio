@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { projects } from "../data/portfolioData";
 import { useReveal } from "../hooks/useReveal";
 
@@ -27,9 +28,9 @@ export default function Projects() {
               <div className="project-info">
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
-                <a href={project.href} className="project-link">
+                <Link to={project.href} className="project-link">
                   {project.linkText}
-                </a>
+                </Link>
               </div>
             </div>
           ))}

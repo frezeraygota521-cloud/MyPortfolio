@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router";
 import { navLinks } from "../data/portfolioData";
 import brandLogo from "../assets/fresparotech-logo.png";
 
@@ -22,8 +23,8 @@ export default function Navbar({ onOpenContact }) {
   return (
     <header>
       <nav className="navbar">
-        <a
-          href="#home"
+        <Link
+          to="#home"
           className="logo"
           aria-label="Fresparotech Home"
           onClick={handleLinkClick}
@@ -33,14 +34,14 @@ export default function Navbar({ onOpenContact }) {
             alt="Fresparotech logo"
             className="logo-img"
           />
-        </a>
+        </Link>
 
         <ul className={`nav-links${menuOpen ? " active" : ""}`}>
           {navLinks.map((link) => (
             <li key={link.href}>
-              <a href={link.href} onClick={handleLinkClick}>
+              <Link to={link.href} onClick={handleLinkClick}>
                 {link.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

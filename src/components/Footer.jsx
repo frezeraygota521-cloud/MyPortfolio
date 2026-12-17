@@ -119,7 +119,7 @@ export default function Footer({ onOpenContact }) {
         <div className="footer-bottom">
           <p>&copy; 2026 Frezer. All Rights Reserved.</p>
           <Link to="#home" className="back-to-top">
-            Back to Top ↑
+            Back to Top
           </Link>
         </div>
       </div>

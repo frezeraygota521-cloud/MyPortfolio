@@ -162,18 +162,7 @@ body {
 }
 
 .primary-btn {
-    background-color: #38BDF8;
-    color: #082F49;
     padding: 14px 24px;
-    border-radius: 50px;
-    text-decoration: none;
-    font-weight: 600;
-    transition: 0.3s ease;
-}
-
-.primary-btn:hover {
-    background-color: #0EA5E9;
-    transform: translateY(-3px);
 }
 
 .secondary-btn {
@@ -198,15 +187,73 @@ body {
     width: 380px;
     height: 450px;
     flex-shrink: 0;
+    animation: fadeUp 1.2s ease forwards, heroPortraitFloat 6s ease-in-out 1.2s infinite;
 }
 
-.hero-image img {
+.hero-image.is-hovered {
+    animation-play-state: running, paused;
+}
+
+.hero-image-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 25px;
+    overflow: hidden;
+    border: 2px solid rgba(56, 189, 248, 0.35);
+    box-shadow: 0 18px 42px rgba(15, 23, 42, 0.14), 0 0 28px rgba(56, 189, 248, 0.18);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    will-change: transform;
+}
+
+.hero-image.is-hovered .hero-image-card {
+    border-color: rgba(56, 189, 248, 0.75);
+    box-shadow: 0 24px 50px rgba(15, 23, 42, 0.18), 0 0 36px rgba(56, 189, 248, 0.32);
+}
+
+.hero-image-card img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center top;
-    border-radius: 25px;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.10);
+    display: block;
+    animation: heroBreathing 6s ease-in-out infinite;
+}
+
+.hero-image-glare {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+        circle at var(--glare-x, 50%) var(--glare-y, 30%),
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(56, 189, 248, 0.08) 35%,
+        transparent 68%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.hero-image.is-hovered .hero-image-glare {
+    opacity: 1;
+}
+
+@keyframes heroPortraitFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@keyframes heroBreathing {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.025);
+    }
 }
 
 /* =================================
@@ -301,7 +348,7 @@ body {
 .skills-track {
     display: flex;
     width: max-content;
-    animation: skillsMarquee 22s linear infinite;
+    animation: skillsMarquee 36s linear infinite;
     will-change: transform;
 }
 
@@ -339,11 +386,11 @@ body {
 }
 
 .skill-icon {
-    animation: skillFloat 3.6s ease-in-out infinite;
+    animation: skillFloat 5s ease-in-out infinite;
 }
 
 .skill-icon-react {
-    animation: skillSpin 14s linear infinite;
+    animation: skillSpin 18s linear infinite;
 }
 
 @keyframes skillsMarquee {
@@ -582,27 +629,88 @@ body {
 
 /* Email Button */
 
+.primary-btn,
 .contact-email {
+    position: relative;
+    z-index: 1;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background-color: #38BDF8;
+    gap: 8px;
+    background-color: #BAE6FD;
     color: #082F49;
-    padding: 14px 28px;
+    padding: 14px 30px;
     border-radius: 50px;
     text-decoration: none;
-    font-weight: 600;
-    transition: background-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    font-weight: 700;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(56, 189, 248, 0.25);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
 }
 
+.primary-btn {
+    padding: 14px 24px;
+}
+
+.primary-btn::before,
+.contact-email::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 280px;
+    height: 280px;
+    z-index: -2;
+    background: conic-gradient(
+        from 0deg,
+        transparent 0deg 160deg,
+        rgba(2, 132, 199, 0.25) 210deg,
+        #0284C7 255deg,
+        #38BDF8 295deg,
+        #FFFFFF 325deg,
+        #7DD3FC 345deg,
+        transparent 360deg
+    );
+    filter: blur(1px);
+    transform: translate(-50%, -50%) rotate(0deg);
+    animation: borderLightTravel 5.5s linear infinite;
+    will-change: transform;
+}
+
+.primary-btn::after,
+.contact-email::after {
+    content: "";
+    position: absolute;
+    inset: 2.5px;
+    z-index: -1;
+    border-radius: 50px;
+    background-color: #38BDF8;
+    transition: background-color 0.25s ease;
+}
+
+.primary-btn:hover,
 .contact-email:hover {
-    background-color: #0EA5E9;
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(56, 189, 248, 0.3);
+    box-shadow: 0 10px 26px rgba(56, 189, 248, 0.42);
 }
 
+.primary-btn:hover::after,
+.contact-email:hover::after {
+    background-color: #0EA5E9;
+}
+
+.primary-btn:active,
 .contact-email:active {
     transform: translateY(0) scale(0.97);
+}
+
+@keyframes borderLightTravel {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
 }
 
 /* =================================
@@ -639,12 +747,33 @@ body {
     gap: 12px;
     text-decoration: none;
     margin-bottom: 16px;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .footer-logo-icon {
     width: 42px;
     height: 42px;
     object-fit: contain;
+    animation: footerLogoFloat 4.8s ease-in-out infinite;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    will-change: transform, filter;
+}
+
+.footer-logo:hover .footer-logo-icon {
+    animation-play-state: paused;
+    transform: translateY(-4px) scale(1.08) rotate(-4deg);
+    filter: drop-shadow(0 8px 18px rgba(56, 189, 248, 0.5));
+}
+
+@keyframes footerLogoFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+        filter: drop-shadow(0 4px 10px rgba(56, 189, 248, 0.2));
+    }
+    50% {
+        transform: translateY(-4px) rotate(-2deg);
+        filter: drop-shadow(0 8px 16px rgba(56, 189, 248, 0.42));
+    }
 }
 
 .footer-logo h3 {
@@ -842,10 +971,6 @@ body {
     animation: fadeUp 1s ease forwards;
 }
 
-.hero-image {
-    animation: fadeUp 1.2s ease forwards;
-}
-
 .skill-card,
 .project-card,
 .education-card {
@@ -947,7 +1072,7 @@ body {
     /* Skills */
 
     .skills-track {
-        animation-duration: 18s;
+        animation-duration: 28s;
     }
 
     .skill-card {

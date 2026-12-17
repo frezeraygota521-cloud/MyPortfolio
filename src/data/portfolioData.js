@@ -47,7 +47,7 @@ export const projects = [
     title: "Portfolio Website",
     description:
       "A modern personal portfolio website built with React, HTML, CSS and JavaScript.",
-    linkText: "View Project ↗",
+    linkText: "View Project",
     href: "#home",
   },
   {

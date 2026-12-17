@@ -21,7 +21,7 @@ export default function Contact() {
           rel="noopener noreferrer"
           className="contact-email"
         >
-          Send Me an Email ↗
+          Send Me an Email
         </a>
       </div>
     </section>

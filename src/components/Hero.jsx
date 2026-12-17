@@ -1,7 +1,31 @@
+import { useState } from "react";
 import { Link } from "react-router";
 import profilePhoto from "../assets/profil-photo.jpg";
 
 export default function Hero() {
+  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0, glareX: 50, glareY: 30, active: false });
+
+  const handleMouseMove = (event) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const xRatio = (event.clientX - rect.left) / rect.width;
+    const yRatio = (event.clientY - rect.top) / rect.height;
+
+    const rotateY = (xRatio - 0.5) * 10;
+    const rotateX = (0.5 - yRatio) * 10;
+
+    setTilt({
+      rotateX,
+      rotateY,
+      glareX: Math.round(xRatio * 100),
+      glareY: Math.round(yRatio * 100),
+      active: true,
+    });
+  };
+
+  const handleMouseLeave = () => {
+    setTilt({ rotateX: 0, rotateY: 0, glareX: 50, glareY: 30, active: false });
+  };
+
   return (
     <section className="hero" id="home">
       <div className="hero-content">
@@ -24,8 +48,24 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="hero-image">
-        <img src={profilePhoto} alt="Frezer" />
+      <div
+        className={`hero-image${tilt.active ? " is-hovered" : ""}`}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+      >
+        <div
+          className="hero-image-card"
+          style={{
+            transform: `perspective(900px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)${
+              tilt.active ? " scale(1.02)" : ""
+            }`,
+            "--glare-x": `${tilt.glareX}%`,
+            "--glare-y": `${tilt.glareY}%`,
+          }}
+        >
+          <img src={profilePhoto} alt="Frezer" />
+          <span className="hero-image-glare" aria-hidden="true" />
+        </div>
       </div>
     </section>
   );

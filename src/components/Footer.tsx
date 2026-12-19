@@ -1,7 +1,11 @@
 import { Link } from "react-router";
 import { footerLinks } from "../data/portfolioData";
 
-export default function Footer({ onOpenContact }) {
+interface FooterProps {
+  onOpenContact: () => void;
+}
+
+export default function Footer({ onOpenContact }: FooterProps) {
   return (
     <footer className="footer">
       <div className="footer-content">
@@ -9,7 +13,7 @@ export default function Footer({ onOpenContact }) {
           <div className="footer-brand">
             <Link to="#home" className="footer-logo">
               <img
-                src="./favicon.png?v=2"
+                src={`${import.meta.env.BASE_URL}favicon.png?v=2`}
                 alt="Fresparotech emblem"
                 className="footer-logo-icon"
               />

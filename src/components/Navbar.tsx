@@ -1,9 +1,13 @@
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 import { Link } from "react-router";
 import { navLinks } from "../data/portfolioData";
 import brandLogo from "../assets/fresparotech-logo.png";
 
-export default function Navbar({ onOpenContact }) {
+interface NavbarProps {
+  onOpenContact: () => void;
+}
+
+export default function Navbar({ onOpenContact }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const handleToggleMenu = () => {
@@ -14,7 +18,7 @@ export default function Navbar({ onOpenContact }) {
     setMenuOpen(false);
   };
 
-  const handleContactClick = (event) => {
+  const handleContactClick = (event: MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
     setMenuOpen(false);
     onOpenContact();

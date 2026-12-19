@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 export function useReveal(threshold = 0.05) {
-  const ref = useRef(null);
+  const ref = useRef<HTMLElement | null>(null);
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {

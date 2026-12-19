@@ -1,9 +1,14 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import ContactForm from "./ContactForm";
 
-export default function ContactModal({ isOpen, onClose }) {
+interface ContactModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
   const [resetKey, setResetKey] = useState(0);
-  const nameInputRef = useRef(null);
+  const nameInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -17,7 +22,7 @@ export default function ContactModal({ isOpen, onClose }) {
       nameInputRef.current?.focus();
     }, 120);
 
-    const handleKeyDown = (event) => {
+    const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         onClose();
       }
@@ -31,7 +36,7 @@ export default function ContactModal({ isOpen, onClose }) {
     };
   }, [isOpen, onClose]);
 
-  const handleBackdropClick = (event) => {
+  const handleBackdropClick = (event: MouseEvent<HTMLDivElement>) => {
     if (event.target === event.currentTarget) {
       onClose();
     }

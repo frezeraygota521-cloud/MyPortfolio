@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent, type RefObject } from "react";
 import emailjs from "@emailjs/browser";
 
 const EMAILJS_PUBLIC_KEY = "n2jlKo5prjja9w4hC";
@@ -10,11 +10,30 @@ emailjs.init({
   publicKey: EMAILJS_PUBLIC_KEY,
 });
 
+interface ContactFormProps {
+  idPrefix?: string;
+  nameInputRef?: RefObject<HTMLInputElement | null>;
+  resetKey?: number;
+}
+
+function getErrorDetail(error: unknown): string {
+  if (typeof error === "object" && error !== null) {
+    const maybeError = error as { text?: unknown; message?: unknown };
+    if (typeof maybeError.text === "string" && maybeError.text.trim()) {
+      return maybeError.text;
+    }
+    if (typeof maybeError.message === "string" && maybeError.message.trim()) {
+      return maybeError.message;
+    }
+  }
+  return "Unknown error";
+}
+
 export default function ContactForm({
   idPrefix = "contact",
-  nameInputRef = null,
+  nameInputRef,
   resetKey = 0,
-}) {
+}: ContactFormProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -27,7 +46,7 @@ export default function ContactForm({
     setErrorMessage("");
   }, [resetKey]);
 
-  const handleSubmit = async (event) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     const trimmedName = name.trim();
@@ -65,8 +84,7 @@ export default function ContactForm({
       setMessage("");
     } catch (error) {
       console.error("EmailJS Error:", error);
-      const detail = error?.text || error?.message || "Unknown error";
-      setErrorMessage(`Could not send message: ${detail}`);
+      setErrorMessage(`Could not send message: ${getErrorDetail(error)}`);
     } finally {
       setIsSending(false);
     }

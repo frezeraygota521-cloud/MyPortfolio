@@ -1,11 +1,30 @@
-import { useState } from "react";
+import { useState, type CSSProperties, type MouseEvent } from "react";
 import { Link } from "react-router";
 import profilePhoto from "../assets/profil-photo.jpg";
 
-export default function Hero() {
-  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0, glareX: 50, glareY: 30, active: false });
+interface TiltState {
+  rotateX: number;
+  rotateY: number;
+  glareX: number;
+  glareY: number;
+  active: boolean;
+}
 
-  const handleMouseMove = (event) => {
+type GlareStyle = CSSProperties & {
+  "--glare-x": string;
+  "--glare-y": string;
+};
+
+export default function Hero() {
+  const [tilt, setTilt] = useState<TiltState>({
+    rotateX: 0,
+    rotateY: 0,
+    glareX: 50,
+    glareY: 30,
+    active: false,
+  });
+
+  const handleMouseMove = (event: MouseEvent<HTMLDivElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
     const xRatio = (event.clientX - rect.left) / rect.width;
     const yRatio = (event.clientY - rect.top) / rect.height;
@@ -24,6 +43,14 @@ export default function Hero() {
 
   const handleMouseLeave = () => {
     setTilt({ rotateX: 0, rotateY: 0, glareX: 50, glareY: 30, active: false });
+  };
+
+  const cardStyle: GlareStyle = {
+    transform: `perspective(900px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)${
+      tilt.active ? " scale(1.02)" : ""
+    }`,
+    "--glare-x": `${tilt.glareX}%`,
+    "--glare-y": `${tilt.glareY}%`,
   };
 
   return (
@@ -53,16 +80,7 @@ export default function Hero() {
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
       >
-        <div
-          className="hero-image-card"
-          style={{
-            transform: `perspective(900px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)${
-              tilt.active ? " scale(1.02)" : ""
-            }`,
-            "--glare-x": `${tilt.glareX}%`,
-            "--glare-y": `${tilt.glareY}%`,
-          }}
-        >
+        <div className="hero-image-card" style={cardStyle}>
           <img src={profilePhoto} alt="Frezer" />
           <span className="hero-image-glare" aria-hidden="true" />
         </div>
